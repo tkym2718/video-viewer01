@@ -1,0 +1,176 @@
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+    background-color: #000;
+    font-family: sans-serif;
+    overflow: hidden;
+    color: #eee;
+}
+#video-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: #000;
+}
+#video-player {
+    max-width: 100%;
+    max-height: 100%;
+    outline: none;
+    cursor: pointer; /* クリック可能であることを示す */
+}
+#file-info-top-left {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+#video-container:hover #file-info-top-left {
+    opacity: 1;
+}
+#seek-preview {
+    position: absolute;
+    bottom: 80px; /* コントロールバーの上 */
+    background-color: rgba(0, 0, 0, 0.8);
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 5px;
+    display: none; /* Initially hidden */
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none; /* マウスイベントを透過させる */
+    z-index: 30;
+}
+#seek-preview-canvas {
+    width: 160px;
+    height: 90px;
+}
+#seek-preview-time {
+    color: #fff;
+    font-size: 12px;
+    margin-top: 4px;
+}
+.controls-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    visibility: hidden;
+    z-index: 20;
+}
+#video-container:hover .controls-bar, .controls-bar.visible {
+    opacity: 1;
+    visibility: visible;
+}
+.top-controls, .bottom-controls {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.bottom-controls {
+    margin-top: 5px;
+}
+#audio-highlight-bar {
+    width: 100%;
+    padding: 0 10px;
+    box-sizing: border-box;
+    margin-bottom: 2px;
+}
+#audio-highlight-canvas {
+    width: 100%;
+    height: 30px;
+    border-radius: 3px;
+    display: block;
+}
+#seek-bar {
+    width: 100%;
+    margin: 0 10px;
+    cursor: pointer;
+}
+button {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+#volume-control {
+    display: flex;
+    align-items: center;
+}
+#volume-bar {
+    width: 80px;
+    cursor: pointer;
+}
+#time-display {
+    margin: 0 15px;
+    font-size: 14px;
+    min-width: 90px;
+    text-align: center;
+}
+.nav-arrow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding: 0 10px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 10;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#video-container:hover .nav-arrow {
+    opacity: 0.7;
+}
+.nav-arrow:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+#prev-video-btn { left: 0; }
+#next-video-btn { right: 0; }
+#file-info {
+    text-align: center;
+    padding: 15px;
+    flex-shrink: 0;
+}
+#select-folder-btn {
+     border: 1px solid #eee;
+     background-color: #222;
+}
+#video-counter {
+    margin-left: 20px;
+}
+button img {
+    height: 18px;
+    vertical-align: middle;
+}

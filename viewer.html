@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>動画ビューア</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="images/icon.png" type="image/png">
+</head>
+<body>
+
+    <div id="file-info">
+        <input type="file" id="file-input" webkitdirectory directory multiple style="display: none;">
+        <input type="file" id="files-input" multiple style="display: none;" accept=".mp4,.mov,.webm,.avi">
+        <button id="select-folder-btn">フォルダを選択</button>
+        <button id="select-files-btn">ファイルを選択</button>
+        <span id="video-counter">動画が読み込まれていません</span>
+    </div>
+
+    <div id="video-container">
+        <div id="file-info-top-left"></div>
+        <video id="video-player" src=""></video>
+        <button id="prev-video-btn" class="nav-arrow" style="display: none;">&#10094;</button>
+        <button id="next-video-btn" class="nav-arrow" style="display: none;">&#10095;</button>
+
+        <div class="controls-bar">
+            <div id="seek-preview">
+                <canvas id="seek-preview-canvas"></canvas>
+                <span id="seek-preview-time">00:00</span>
+            </div>
+            <div id="audio-highlight-bar" style="display: none;">
+                <canvas id="audio-highlight-canvas"></canvas>
+            </div>
+            <div class="top-controls">
+                <input type="range" id="seek-bar" value="0" step="0.1">
+            </div>
+            <div class="bottom-controls">
+                <button id="rewind-btn" title="10秒巻き戻し (J)">-10s</button>
+                <button id="play-pause-btn" title="再生/一時停止 (Space)"><img src="images/resume.png" alt="再生"></button>
+                <button id="forward-btn" title="10秒スキップ (L)">+10s</button>
+                <div id="volume-control">
+                    <button id="mute-btn" title="ミュート">音量</button>
+                    <input type="range" id="volume-bar" min="0" max="1" step="0.01" value="1">
+                </div>
+                <span id="time-display">00:00 / 00:00</span>
+                <div style="flex-grow: 1;"></div>
+                <button id="speed-btn" title="再生速度切り替え">1.0x</button>
+                <button id="fullscreen-btn" title="フルスクリーン"><img src="images/fullscreen.png" alt="全画面"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="viewer.js" defer></script>
+</body>
+</html>
